@@ -80,14 +80,16 @@
 
       <section class="platform">
         <h2>macOS · Apple Silicon</h2>
-        <a class="download" href="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v0.1.2/AudioHarbor_0.1.2_aarch64.dmg">
-          Download for macOS (70 MB)
-        </a>
+        <p><strong>Recommended — no Gatekeeper warning.</strong> Run this in Terminal:</p>
+        <pre>curl -fsSL https://deva92dev.github.io/audio-harbor-downloads/install-macos.sh | bash</pre>
         <p>
-          Open the DMG and drag AudioHarbor into Applications. The app is
-          ad-hoc signed, not notarized: on first launch, right-click → Open,
-          or use System Settings → Privacy &amp; Security → Open Anyway.
+          It downloads with curl, verifies the SHA-256, clears quarantine,
+          re-signs locally, and opens the app. It installs to /Applications
+          when writable, otherwise ~/Applications.
         </p>
+        <a class="alt" href="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v0.1.2/AudioHarbor_0.1.2_aarch64.dmg">
+          Browser DMG (may show a Gatekeeper warning)
+        </a>
         <div class="fix">
           <strong>macOS says “damaged” or “malware”?</strong>
           That is Gatekeeper blocking an unnotarized build, not a corrupted
