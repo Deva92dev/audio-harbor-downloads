@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AudioHarbor for macOS</title>
+    <title>AudioHarbor downloads</title>
     <style>
       :root {
         color-scheme: dark;
@@ -26,7 +26,7 @@
         font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       }
       main {
-        width: min(620px, 100%);
+        width: min(680px, 100%);
         padding: 32px;
         border: 1px solid var(--line);
         border-radius: 16px;
@@ -34,48 +34,91 @@
         box-shadow: 0 20px 60px rgb(0 0 0 / 0.35);
       }
       h1 { margin: 0 0 4px; font-size: 28px; letter-spacing: -0.02em; }
-      .tagline { margin: 0 0 24px; color: var(--muted); }
-      .download {
+      .tagline { margin: 0 0 8px; color: var(--muted); }
+      .note { margin: 0 0 24px; color: var(--amber); font-size: 13px; }
+      .platform { padding: 20px 0; border-top: 1px solid var(--line); }
+      .platform h2 { margin: 0 0 10px; font-size: 18px; }
+      .download, .alt {
         display: flex;
         align-items: center;
         justify-content: center;
         min-height: 52px;
         padding: 14px 20px;
         border-radius: 10px;
-        background: var(--amber);
-        color: #1b1206;
         font-weight: 700;
         text-decoration: none;
       }
+      .download { background: var(--amber); color: #1b1206; }
       .download:hover { background: #f0ae5c; }
-      .meta { margin: 10px 0 24px; color: var(--muted); font-size: 13px; }
-      h2 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-      ol { margin: 0; padding-left: 20px; color: var(--text); line-height: 1.9; }
+      .alt {
+        margin-top: 8px;
+        min-height: 44px;
+        border: 1px solid var(--line);
+        color: var(--text);
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .alt:hover { background: #1c2029; }
+      p { margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
       code { background: #1c2029; border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; color: var(--amber); }
-      footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); color: #6e7686; font-size: 12px; }
+      footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); color: #6e7686; font-size: 12px; line-height: 1.6; }
       a { color: var(--amber); }
+      @media (max-width: 480px) {
+        main { padding: 22px; }
+        h1 { font-size: 24px; }
+      }
     </style>
   </head>
   <body>
     <main>
       <h1>AudioHarbor</h1>
       <p class="tagline">Paste a link. Get a 320 kbps stereo 44.1 kHz MP3.</p>
+      <p class="note">ffmpeg, ffprobe, and yt-dlp are bundled. No extra installs.</p>
 
-      <a class="download" href="./AudioHarbor_0.1.1_aarch64.dmg" download>
-        Download for macOS (Apple Silicon)
-      </a>
-      <p class="meta">39.5 MB · macOS 13+ · M-series Mac</p>
+      <section class="platform">
+        <h2>macOS · Apple Silicon</h2>
+        <a class="download" href="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v0.1.2/AudioHarbor_0.1.2_aarch64.dmg">
+          Download for macOS (70 MB)
+        </a>
+        <p>
+          Open the DMG and drag AudioHarbor into Applications. The app is
+          ad-hoc signed, not notarized: on first launch, right-click → Open,
+          or use System Settings → Privacy &amp; Security → Open Anyway.
+        </p>
+      </section>
 
-      <h2>Install</h2>
-      <ol>
-        <li>Open the DMG and drag AudioHarbor into Applications.</li>
-        <li>Install ffmpeg: <code>brew install ffmpeg</code></li>
-        <li>Launch it. If macOS blocks the unsigned build, right-click the app → <strong>Open</strong>.</li>
-      </ol>
+      <section class="platform">
+        <h2>Windows · x64</h2>
+        <a class="download" href="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v0.1.2/AudioHarbor_0.1.2_x64-setup.exe">
+          Download installer (68 MB)
+        </a>
+        <a class="alt" href="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v0.1.2/AudioHarbor_0.1.2_x64_en-US.msi">
+          MSI installer (84 MB)
+        </a>
+        <p>
+          Unsigned build. If SmartScreen appears, choose More info → Run anyway.
+          WebView2 is installed by the bootstrapper when needed.
+        </p>
+      </section>
+
+      <section class="platform">
+        <h2>Linux · x64</h2>
+        <a class="download" href="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v0.1.2/AudioHarbor_0.1.2_amd64.AppImage">
+          Download AppImage (176 MB)
+        </a>
+        <a class="alt" href="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v0.1.2/AudioHarbor_0.1.2_amd64.deb">
+          DEB package (103 MB)
+        </a>
+        <p>
+          AppImage: <code>chmod +x AudioHarbor*.AppImage</code> then run it.
+          If FUSE is unavailable, add <code>--appimage-extract-and-run</code>.
+          DEB: <code>sudo dpkg -i AudioHarbor*.deb</code>.
+        </p>
+      </section>
 
       <footer>
-        Every download is converted with ffmpeg to MP3 320 kbps, stereo, 44.1 kHz.
-        Use it for audio you have the right to keep.
+        Every download is converted with the bundled ffmpeg to MP3 320 kbps,
+        stereo, 44.1 kHz. Use for audio you have the right to keep.
       </footer>
     </main>
   </body>
