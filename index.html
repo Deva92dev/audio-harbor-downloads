@@ -80,7 +80,17 @@
 
       <section class="platform">
         <h2>macOS · Apple Silicon</h2>
-        <p><strong>Recommended — no Gatekeeper warning.</strong> Run this in Terminal:</p>
+        <p><strong>One-click installer:</strong></p>
+        <a class="download" href="./Install-AudioHarbor.command" download>
+          Download Install AudioHarbor.command
+        </a>
+        <p>
+          Double-click the downloaded file. Terminal opens and installs
+          automatically: it verifies the DMG, clears quarantine, signs the app
+          locally, and opens it. If macOS blocks the .command file, right-click
+          it → Open. Browsers are not allowed to launch Terminal directly.
+        </p>
+        <p><strong>Or run the installer in Terminal:</strong></p>
         <pre>curl -fsSL https://deva92dev.github.io/audio-harbor-downloads/install-macos.sh | bash</pre>
         <p>
           It downloads with curl, verifies the SHA-256, clears quarantine,
