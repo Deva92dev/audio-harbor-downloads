@@ -1,0 +1,14 @@
+# This repository is downloads-only. Never commit source or build archives.
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.dmg
+*.exe
+*.msi
+*.AppImage
+*.deb
+*.rpm
+.DS_Store
+Thumbs.db
