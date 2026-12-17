@@ -97,7 +97,7 @@
           re-signs locally, and opens the app. It installs to /Applications
           when writable, otherwise ~/Applications.
         </p>
-        <a class="alt" href="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v0.1.4/AudioHarbor_0.1.4_aarch64.dmg">
+        <a class="alt" href="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v0.1.6/AudioHarbor_0.1.6_aarch64.dmg">
           Browser DMG (may show a Gatekeeper warning)
         </a>
         <div class="fix">
@@ -108,17 +108,17 @@
 codesign --force --deep --sign - /Applications/AudioHarbor.app
 open /Applications/AudioHarbor.app</pre>
           If the DMG itself is blocked:
-          <pre>xattr -d com.apple.quarantine ~/Downloads/AudioHarbor_0.1.4_aarch64.dmg</pre>
+          <pre>xattr -d com.apple.quarantine ~/Downloads/AudioHarbor_0.1.6_aarch64.dmg</pre>
         </div>
       </section>
 
       <section class="platform">
         <h2>Windows · x64</h2>
-        <a class="download" href="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v0.1.4/AudioHarbor_0.1.4_x64-setup.exe">
-          Download installer (68 MB)
+        <a class="download" href="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v0.1.6/AudioHarbor_0.1.6_x64-setup.exe">
+          Download installer (69 MB)
         </a>
-        <a class="alt" href="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v0.1.4/AudioHarbor_0.1.4_x64_en-US.msi">
-          MSI installer (84 MB)
+        <a class="alt" href="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v0.1.6/AudioHarbor_0.1.6_x64_en-US.msi">
+          MSI installer (85 MB)
         </a>
         <p>
           Unsigned build. If SmartScreen appears, choose More info → Run anyway.
@@ -128,11 +128,14 @@ open /Applications/AudioHarbor.app</pre>
 
       <section class="platform">
         <h2>Linux · x64</h2>
-        <a class="download" href="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v0.1.4/AudioHarbor_0.1.4_amd64.AppImage">
-          Download AppImage (176 MB)
+        <a class="download" href="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v0.1.6/AudioHarbor_0.1.6_amd64.AppImage">
+          Download AppImage (177 MB)
         </a>
-        <a class="alt" href="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v0.1.4/AudioHarbor_0.1.4_amd64.deb">
-          DEB package (103 MB)
+        <a class="alt" href="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v0.1.6/AudioHarbor_0.1.6_amd64.deb">
+          DEB package (105 MB)
+        </a>
+        <a class="alt" href="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v0.1.6/AudioHarbor-0.1.6-1.x86_64.rpm">
+          RPM package (105 MB)
         </a>
         <p>
           AppImage: <code>chmod +x AudioHarbor*.AppImage</code> then run it.
@@ -142,8 +145,11 @@ open /Applications/AudioHarbor.app</pre>
       </section>
 
       <footer>
-        Every download is converted with the bundled ffmpeg to MP3 320 kbps,
-        stereo, 44.1 kHz. Use for audio you have the right to keep.
+        Audio is converted with the bundled ffmpeg to MP3 320 kbps, stereo,
+        44.1 kHz. Video is saved at the highest available quality without
+        re-encoding. First 5 downloads are free; passes are available inside
+        the app. Use for content you have the right to keep. Checksums:
+        <a href="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v0.1.6/SHA256SUMS.txt">SHA256SUMS.txt</a>.
       </footer>
     </main>
   </body>

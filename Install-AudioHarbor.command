@@ -1,9 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 
-VERSION="0.1.4"
+VERSION="0.1.6"
 URL="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v${VERSION}/AudioHarbor_${VERSION}_aarch64.dmg"
-SHA256="96a8d57f8733ff61dbb4e4d28349ffa36037f42fca5725d960d0dd3ccd88a951"
+SHA256="6c68ff52c83f1e0621601ac94874206cdedbfbd1cafee482a624da423182ede3"
 
 if [ "$(uname -m)" != "arm64" ]; then
   echo "This build is for Apple Silicon (arm64)." >&2
