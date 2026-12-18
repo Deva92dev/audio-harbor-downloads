@@ -90,11 +90,18 @@
           Download Install AudioHarbor.command
         </a>
         <p>
-          Double-click the downloaded <code>.command</code> file; macOS opens
-          Terminal and runs it. The script verifies the DMG checksum before
-          installing, signs the app locally (no Apple Developer account needed),
-          and opens it. Browsers cannot launch Terminal directly. You can also
-          verify the script SHA-256 in the verification section below.
+          If Finder says <strong>“Apple could not verify
+          Install-AudioHarbor.command is free of malware”</strong>, click
+          <strong>Done</strong> (not Move to Bin), open Terminal, and run:
+        </p>
+        <pre>xattr -d com.apple.quarantine ~/Downloads/Install-AudioHarbor.command 2>/dev/null || true
+bash ~/Downloads/Install-AudioHarbor.command</pre>
+        <p>
+          Running the script in Terminal bypasses Finder’s Gatekeeper dialog
+          without an Apple Developer account. The script verifies the DMG
+          checksum before installing, installs AudioHarbor, signs the app
+          locally, and opens it. You can also verify the script SHA-256 in the
+          verification section below.
         </p>
         <p><strong>Or download and run the script yourself:</strong></p>
         <a class="alt" href="./install-macos.sh" download>
