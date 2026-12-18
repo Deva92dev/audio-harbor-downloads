@@ -77,6 +77,11 @@
       <h1>AudioHarbor</h1>
       <p class="tagline">Paste a link. Get a 320 kbps stereo 44.1 kHz MP3.</p>
       <p class="note">ffmpeg, ffprobe, and yt-dlp are bundled. No extra installs.</p>
+      <p class="note" style="color: #f0ae5c;">
+        Running AudioHarbor 0.1.4 or earlier? Please update to 0.1.6. Earlier
+        public builds do not enforce the 5-free-download gate or include the
+        2026-12-18 security hardening.
+      </p>
 
       <section class="platform">
         <h2>macOS · Apple Silicon</h2>
@@ -85,15 +90,21 @@
           Download Install AudioHarbor.command
         </a>
         <p>
-          Double-click the downloaded file. Terminal opens and installs
-          automatically: it verifies the DMG, clears quarantine, signs the app
-          locally, and opens it. If macOS blocks the .command file, right-click
-          it → Open. Browsers are not allowed to launch Terminal directly.
+          Double-click the downloaded <code>.command</code> file; macOS opens
+          Terminal and runs it. The script verifies the DMG checksum before
+          installing, signs the app locally (no Apple Developer account needed),
+          and opens it. Browsers cannot launch Terminal directly. You can also
+          verify the script SHA-256 in the verification section below.
         </p>
-        <p><strong>Or run the installer in Terminal:</strong></p>
-        <pre>curl -fsSL https://deva92dev.github.io/audio-harbor-downloads/install-macos.sh | bash</pre>
+        <p><strong>Or download and run the script yourself:</strong></p>
+        <a class="alt" href="./install-macos.sh" download>
+          Download install-macos.sh
+        </a>
+        <pre>shasum -a 256 ~/Downloads/install-macos.sh
+# Compare with the published checksum below, then run:
+bash ~/Downloads/install-macos.sh</pre>
         <p>
-          It downloads with curl, verifies the SHA-256, clears quarantine,
+          It downloads the DMG, verifies its SHA-256, clears quarantine,
           re-signs locally, and opens the app. It installs to /Applications
           when writable, otherwise ~/Applications.
         </p>
@@ -103,11 +114,13 @@
         <div class="fix">
           <strong>macOS says “damaged” or “malware”?</strong>
           That is Gatekeeper blocking an unnotarized build, not a corrupted
-          download. Run this once in Terminal:
+          download. Only continue after confirming the SHA-256 matches the
+          published checksum below; do not clear quarantine on a file you have
+          not verified. Run this once in Terminal:
           <pre>xattr -dr com.apple.quarantine /Applications/AudioHarbor.app
 codesign --force --deep --sign - /Applications/AudioHarbor.app
 open /Applications/AudioHarbor.app</pre>
-          If the DMG itself is blocked:
+          If the DMG itself is blocked (after verifying its checksum):
           <pre>xattr -d com.apple.quarantine ~/Downloads/AudioHarbor_0.1.6_aarch64.dmg</pre>
         </div>
       </section>
@@ -121,8 +134,10 @@ open /Applications/AudioHarbor.app</pre>
           MSI installer (85 MB)
         </a>
         <p>
-          Unsigned build. If SmartScreen appears, choose More info → Run anyway.
-          WebView2 is installed by the bootstrapper when needed.
+          Unsigned build. Verify the SHA-256 below before running. If SmartScreen
+          warns that the publisher is unknown, do not run the file unless the
+          checksum matches what you downloaded. Never disable SmartScreen
+          globally. WebView2 is installed by the bootstrapper when needed.
         </p>
       </section>
 
@@ -144,12 +159,34 @@ open /Applications/AudioHarbor.app</pre>
         </p>
       </section>
 
+      <section class="platform" id="verify">
+        <h2>Verify your download · SHA-256</h2>
+        <p>
+          Compare the checksum of the file you downloaded with the matching
+          line below (<code>shasum -a 256 file</code> on macOS,
+          <code>sha256sum file</code> on Linux,
+          <code>Get-FileHash file -Algorithm SHA256</code> in PowerShell).
+          macOS, Windows, and Linux release builds are unsigned; verification
+          is the trust anchor until signing certificates are configured.
+        </p>
+        <pre>732ed19625631087b9735d48cfed7c93d76a5a49973527c6a2a05f36f09bb9ab  AudioHarbor_0.1.6_x64-setup.exe
+947a0fab582500a7cb316692874b510c799beed32684646ced3409dd2776ae88  AudioHarbor_0.1.6_x64_en-US.msi
+6c68ff52c83f1e0621601ac94874206cdedbfbd1cafee482a624da423182ede3  AudioHarbor_0.1.6_aarch64.dmg
+03564517e9e0944a8c93921aff060fba1bac1a998e4c95e430a8701e833aed6e  AudioHarbor_0.1.6_amd64.AppImage
+da63719057ffd9ac0fa3be8adba16ae732aa595173e4c64252af6f6bb7855d12  AudioHarbor_0.1.6_amd64.deb
+1f722fb93bf5033ede5876e1b23cb1182657aaf84c90c8be8c91386fe970666b  AudioHarbor-0.1.6-1.x86_64.rpm
+e8f97fe629fcf7a8121f8731f82308938111712fcd7223d32fc632b8fdbc0fb4  install-macos.sh
+e8f97fe629fcf7a8121f8731f82308938111712fcd7223d32fc632b8fdbc0fb4  Install-AudioHarbor.command</pre>
+      </section>
+
       <footer>
         Audio is converted with the bundled ffmpeg to MP3 320 kbps, stereo,
         44.1 kHz. Video is saved at the highest available quality without
         re-encoding. First 5 downloads are free; passes are available inside
         the app. Use for content you have the right to keep. Checksums:
-        <a href="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v0.1.6/SHA256SUMS.txt">SHA256SUMS.txt</a>.
+        <a href="./SHA256SUMS.txt">SHA256SUMS.txt</a>.
+        macOS and Windows builds are currently unsigned; signing/notarization
+        requires platform certificates and is tracked as a release blocker.
       </footer>
     </main>
   </body>
