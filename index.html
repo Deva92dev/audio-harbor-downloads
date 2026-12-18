@@ -92,9 +92,11 @@
         <p>
           If Finder says <strong>“Apple could not verify
           Install-AudioHarbor.command is free of malware”</strong>, click
-          <strong>Done</strong> (not Move to Bin), open Terminal, and run:
+          <strong>Done</strong> (not Move to Bin). If Safari says it cannot open
+          the file, click <strong>OK</strong>. Browsers cannot launch Terminal
+          scripts themselves. Open Terminal and run:
         </p>
-        <pre>xattr -d com.apple.quarantine ~/Downloads/Install-AudioHarbor.command 2>/dev/null || true
+        <pre>curl -fsSL https://storefront.softlane.workers.dev/api/download/audio-harbor/macos-installer -o ~/Downloads/Install-AudioHarbor.command
 bash ~/Downloads/Install-AudioHarbor.command</pre>
         <p>
           Running the script in Terminal bypasses Finder’s Gatekeeper dialog
