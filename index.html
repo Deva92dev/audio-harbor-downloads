@@ -85,45 +85,28 @@
 
       <section class="platform">
         <h2>macOS · Apple Silicon</h2>
-        <p><strong>Terminal launcher:</strong></p>
-        <a class="download" href="./Install-AudioHarbor.terminal" download>
-          Download Install AudioHarbor.terminal
+        <a class="download" href="https://storefront.softlane.workers.dev/api/download/audio-harbor/macos">
+          Download AudioHarbor_0.1.6_aarch64.dmg (72 MB)
         </a>
         <p>
-          Download the file, then double-click{" "}
-          <strong>Install-AudioHarbor.terminal</strong> in Finder. Terminal
-          opens automatically and runs the installer—no commands to type. If
-          macOS asks whether to open the downloaded terminal file, click{" "}
-          <strong>Open</strong>. No Apple Developer account is needed.
+          Open the downloaded DMG and drag <strong>AudioHarbor</strong> into
+          Applications. Open AudioHarbor from Applications.
         </p>
         <p>
-          The installed script downloads the DMG, verifies its SHA-256,
-          installs AudioHarbor, clears quarantine, re-signs the app locally,
-          and opens it. Verify SHA-256 checksums in the verification section
-          below.
+          This build is unsigned and not notarized. If macOS says
+          <strong>“Apple could not verify AudioHarbor is free of malware,”</strong>
+          click <strong>Done</strong> (not Move to Bin), then open
+          <strong>System Settings → Privacy &amp; Security</strong>, scroll down
+          to Security, click <strong>Open Anyway</strong>, and click
+          <strong>Open</strong> (Touch ID or Mac password). It is Apple’s
+          documented click-only approval for unsigned apps; no Terminal typing
+          is needed.
         </p>
-        <p><strong>Manual script fallback (Terminal):</strong></p>
-        <a class="alt" href="./Install-AudioHarbor.command" download>
-          Download Install-AudioHarbor.command
-        </a>
-        <p>
-          If you prefer the raw script, run it from Terminal manually with{" "}
-          <code>bash ~/Downloads/Install-AudioHarbor.command</code>.
-        </p>
-        <a class="alt" href="https://github.com/Deva92dev/audio-harbor-downloads/releases/download/v0.1.6/AudioHarbor_0.1.6_aarch64.dmg">
-          Browser DMG (may show a Gatekeeper warning)
-        </a>
         <div class="fix">
-          <strong>macOS says “damaged” or “malware”?</strong>
-          That is Gatekeeper blocking an unnotarized build, not a corrupted
-          download. Only continue after confirming the SHA-256 matches the
-          published checksum below; do not clear quarantine on a file you have
-          not verified. Run this once in Terminal:
-          <pre>xattr -dr com.apple.quarantine /Applications/AudioHarbor.app
-codesign --force --deep --sign - /Applications/AudioHarbor.app
-open /Applications/AudioHarbor.app</pre>
-          If the DMG itself is blocked (after verifying its checksum):
-          <pre>xattr -d com.apple.quarantine ~/Downloads/AudioHarbor_0.1.6_aarch64.dmg</pre>
+          <strong>Checksum verification:</strong> Compare the DMG SHA-256 below
+          before installing. The app is ad-hoc signed during the build; local
+          approval removes the first-launch warning without an Apple Developer
+          account.
         </div>
       </section>
 
