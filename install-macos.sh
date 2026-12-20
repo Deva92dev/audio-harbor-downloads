@@ -1,9 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 
-VERSION="0.1.6"
+VERSION="0.1.7"
 URL="https://storefront.softlane.workers.dev/api/download/audio-harbor/macos"
-SHA256="6c68ff52c83f1e0621601ac94874206cdedbfbd1cafee482a624da423182ede3"
+SHA256="543506715af75bcd55d70e4d6ca70a735cf47e2dd4c5e0569f4fdb4f5037e980"
 
 if [ "$(uname -s)" != "Darwin" ]; then
   echo "This installer is for macOS." >&2
